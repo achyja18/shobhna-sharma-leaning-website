@@ -3,333 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Museum of Almost</title>
+<title>Field Notes — A Rural Development &amp; Social Work Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0f1420;
-    --velvet:#1b1030;
-    --velvet-deep:#120a22;
-    --brass:#b5893a;
-    --brass-bright:#d9ab5c;
-    --parchment:#efe6d8;
-    --parchment-dim:#c9bfae;
-    --dust-rose:#c08a83;
-    --line:rgba(213,178,111,0.28);
+    --paper:#e8e3d3;
+    --paper-dim:#d9d3bf;
+    --ink:#2b2a26;
+    --ink-soft:#5a584f;
+    --olive:#525f43;
+    --olive-deep:#3c4732;
+    --ochre:#b8842e;
+    --rust:#a4472c;
+    --green-ok:#3f6b47;
+    --line:rgba(43,42,38,0.18);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
   body{
     background:
-      radial-gradient(ellipse 120% 80% at 50% -10%, #241536 0%, var(--velvet) 45%, var(--velvet-deep) 100%);
-    color:var(--parchment);
-    font-family:'Cormorant Garamond', serif;
+      repeating-linear-gradient(0deg, rgba(43,42,38,0.025) 0px, rgba(43,42,38,0.025) 1px, transparent 1px, transparent 28px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Serif', serif;
     min-height:100vh;
-    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    padding:4rem 1.5rem 5rem;
   }
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 60%),
-      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.18) 0%, transparent 60%),
-      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.15) 0%, transparent 60%),
-      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.2) 0%, transparent 60%);
-    pointer-events:none;
-    opacity:0.6;
-    z-index:0;
+  .sheet{
+    width:100%;
+    max-width:640px;
   }
-
-  .eyebrow{
-    font-family:'Space Mono', monospace;
+  .letterhead{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:1.2rem;
+    margin-bottom:2.2rem;
+  }
+  .letterhead .tag{
+    font-family:'IBM Plex Mono', monospace;
     font-size:0.68rem;
-    letter-spacing:0.28em;
+    letter-spacing:0.22em;
     text-transform:uppercase;
-    color:var(--brass-bright);
+    color:var(--olive-deep);
+    display:flex;
+    justify-content:space-between;
   }
-
-  header{
-    position:relative;
-    z-index:1;
-    padding:7rem 6vw 6rem;
-    text-align:center;
-    border-bottom:1px solid var(--line);
-  }
-  header .eyebrow{display:block; margin-bottom:1.6rem;}
-  h1{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-style:italic;
-    font-size:clamp(2.6rem, 7vw, 5.2rem);
-    line-height:1.02;
-    color:var(--parchment);
+  .letterhead h1{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:1.7rem;
     letter-spacing:-0.01em;
+    margin-top:0.6rem;
+    color:var(--ink);
   }
-  h1 .thin{font-weight:500; font-style:normal; color:var(--parchment-dim);}
-  header p.sub{
-    max-width:38rem;
-    margin:1.8rem auto 0;
-    font-size:1.25rem;
-    color:var(--parchment-dim);
-    line-height:1.6;
+  .letterhead p{
+    font-size:1rem;
+    color:var(--ink-soft);
+    margin-top:0.35rem;
+    font-style:italic;
   }
-  .rope{
-    width:180px; height:2px;
-    margin:2.8rem auto 0;
-    background:linear-gradient(90deg, transparent, var(--brass), transparent);
+
+  .tally{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--ink-soft);
+    margin-bottom:1.4rem;
+  }
+  .tally-bar{
+    height:3px;
+    background:var(--paper-dim);
+    margin-top:0.4rem;
     position:relative;
   }
-  .rope::before, .rope::after{
-    content:"";
-    position:absolute; top:50%; width:8px; height:8px;
-    border-radius:50%;
-    background:var(--brass-bright);
-    transform:translateY(-50%);
-    box-shadow:0 0 8px rgba(217,171,92,0.7);
-  }
-  .rope::before{left:-4px;}
-  .rope::after{right:-4px;}
-
-  main{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:5rem 6vw 3rem;}
-
-  .gallery-label{
-    text-align:center;
-    margin-bottom:3.5rem;
-  }
-  .gallery-label h2{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:1.1rem;
-    letter-spacing:0.08em;
-    color:var(--brass-bright);
-    text-transform:uppercase;
+  .tally-bar-fill{
+    height:100%;
+    background:var(--ochre);
+    width:0%;
+    transition:width 0.4s ease;
   }
 
-  .exhibits{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-    gap:2.2rem;
-  }
-
-  .exhibit{
-    position:relative;
-    background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  .card{
+    background:rgba(255,255,255,0.28);
     border:1px solid var(--line);
-    border-radius:2px;
-    padding:2.4rem 2rem 2rem;
-    transition:transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    border-left:4px solid var(--ochre);
+    padding:1.8rem 1.7rem;
   }
-  .exhibit:hover{
-    transform:translateY(-4px);
-    border-color:rgba(213,178,111,0.55);
-    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
-  }
-  .exhibit .pin{
-    position:absolute; top:-7px; left:2rem;
-    width:14px; height:14px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, var(--brass-bright), var(--brass) 70%, #7a5620 100%);
-    box-shadow:0 2px 5px rgba(0,0,0,0.4);
-  }
-  .exhibit .num{
-    font-family:'Space Mono', monospace;
+  .qnum{
+    font-family:'IBM Plex Mono', monospace;
     font-size:0.7rem;
     letter-spacing:0.15em;
-    color:var(--dust-rose);
-    display:block;
-    margin-bottom:0.9rem;
-  }
-  .exhibit h3{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:1.55rem;
-    color:var(--parchment);
-    line-height:1.25;
-    margin-bottom:0.9rem;
-  }
-  .exhibit p{
-    color:var(--parchment-dim);
-    font-size:1.08rem;
-    line-height:1.62;
-  }
-  .exhibit .margin{
-    margin-top:1.2rem;
-    padding-top:1rem;
-    border-top:1px dashed var(--line);
-    font-family:'Space Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.04em;
-    color:var(--brass-bright);
+    color:var(--rust);
     text-transform:uppercase;
+    margin-bottom:0.7rem;
+    display:block;
   }
-
-  .plaque{
-    max-width:640px;
-    margin:5.5rem auto 0;
-    text-align:center;
-    padding:3rem 2rem;
-    border:1px solid var(--line);
-    position:relative;
-  }
-  .plaque::before, .plaque::after{
-    content:"";
-    position:absolute; width:22px; height:22px;
-    border:1px solid var(--brass);
-  }
-  .plaque::before{top:-1px; left:-1px; border-right:none; border-bottom:none;}
-  .plaque::after{bottom:-1px; right:-1px; border-left:none; border-top:none;}
-  .plaque h4{
-    font-family:'Fraunces', serif;
-    font-style:italic;
-    font-weight:500;
-    font-size:1.5rem;
-    color:var(--parchment);
-    margin-bottom:1rem;
-  }
-  .plaque p{color:var(--parchment-dim); font-size:1.1rem; line-height:1.7;}
-  .plaque form{margin-top:1.8rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;}
-  .plaque input{
-    background:rgba(255,255,255,0.05);
-    border:1px solid var(--line);
-    color:var(--parchment);
-    padding:0.7rem 1rem;
-    font-family:'Cormorant Garamond', serif;
-    font-size:1rem;
-    min-width:240px;
-    border-radius:1px;
-  }
-  .plaque input::placeholder{color:var(--parchment-dim); opacity:0.6;}
-  .plaque button{
-    background:var(--brass);
+  .qtext{
+    font-size:1.32rem;
+    line-height:1.42;
+    margin-bottom:1.5rem;
     color:var(--ink);
-    border:none;
-    padding:0.7rem 1.6rem;
-    font-family:'Space Mono', monospace;
+  }
+  .options{list-style:none;}
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:0.8rem;
+    padding:0.75rem 0.6rem;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:background 0.15s ease, border-color 0.15s ease;
+    font-size:1.06rem;
+    line-height:1.4;
+  }
+  .option:hover{background:rgba(43,42,38,0.045);}
+  .option.selected{
+    background:rgba(184,132,46,0.14);
+    border-color:var(--ochre);
+  }
+  .option .box{
+    flex:0 0 auto;
+    width:20px; height:20px;
+    border:2px solid var(--ink);
+    margin-top:0.15rem;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    font-weight:700;
+  }
+  .option.selected .box::after{content:"✕";}
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:1.8rem;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
     font-size:0.75rem;
     letter-spacing:0.1em;
     text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:0.8rem 1.6rem;
     cursor:pointer;
-    transition:background 0.25s ease;
+    transition:background 0.2s ease;
   }
-  .plaque button:hover{background:var(--brass-bright);}
-  .thanks{
-    display:none;
-    margin-top:1.2rem;
-    font-family:'Space Mono', monospace;
-    font-size:0.8rem;
-    color:var(--dust-rose);
+  .btn:hover{background:var(--olive-deep);}
+  .btn:disabled{background:var(--paper-dim); color:var(--ink-soft); cursor:not-allowed;}
+  .btn.ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
   }
+  .btn.ghost:hover{background:rgba(43,42,38,0.05);}
+
+  .hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* results */
+  .results{display:none;}
+  .score-block{
+    text-align:center;
+    padding:2.4rem 1rem 2.6rem;
+    border:2px solid var(--ink);
+    margin-bottom:2rem;
+    position:relative;
+  }
+  .score-block .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--olive-deep);
+  }
+  .score-block .score-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:3.6rem;
+    margin:0.5rem 0 0.2rem;
+    color:var(--ink);
+  }
+  .score-block .score-sub{
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .review-item{
+    border-top:1px dashed var(--line);
+    padding:1.4rem 0;
+  }
+  .review-item:first-child{border-top:none;}
+  .review-q{
+    font-size:1.12rem;
+    margin-bottom:0.6rem;
+    color:var(--ink);
+  }
+  .review-q .qn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--rust);
+    letter-spacing:0.1em;
+    margin-right:0.5rem;
+  }
+  .review-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    margin-top:0.3rem;
+    display:flex;
+    gap:0.5rem;
+    align-items:baseline;
+  }
+  .review-line .label{color:var(--ink-soft); min-width:88px; flex:0 0 auto;}
+  .review-line.correct .val{color:var(--green-ok); font-weight:600;}
+  .review-line.wrong .val{color:var(--rust); font-weight:600;}
+  .review-line .val{color:var(--ink);}
+
+  .restart-row{text-align:center; margin-top:2.4rem;}
 
   footer{
-    position:relative; z-index:1;
     text-align:center;
-    padding:5rem 6vw 4rem;
-    color:var(--parchment-dim);
-    font-family:'Space Mono', monospace;
-    font-size:0.7rem;
-    letter-spacing:0.1em;
+    margin-top:3rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.15em;
     text-transform:uppercase;
+    color:var(--ink-soft);
   }
 
-  @media (prefers-reduced-motion: reduce){
-    .exhibit{transition:none;}
+  @media (max-width:480px){
+    .qtext{font-size:1.15rem;}
+    .score-block .score-num{font-size:2.8rem;}
   }
 </style>
 </head>
 <body>
+<div class="sheet">
 
-<header>
-  <span class="eyebrow">Est. never &mdash; Open always</span>
-  <h1>The Museum <span class="thin">of</span> Almost</h1>
-  <p class="sub">A small permanent collection of things that came very close &mdash; near-wins, second thoughts, and the fine print of fate. Nothing here quite happened. Look closely anyway.</p>
-  <div class="rope"></div>
-</header>
-
-<main>
-  <div class="gallery-label">
-    <h2>Gallery One &mdash; Permanent Collection</h2>
+  <div class="letterhead">
+    <div class="tag"><span>Field Schedule No. 07</span><span id="dateStamp"></span></div>
+    <h1>Rural Development &amp; Social Work — Quick Quiz</h1>
+    <p>Eight questions. One entitlement approach. Zero half marks.</p>
   </div>
 
-  <div class="exhibits">
-
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 01</span>
-      <h3>The Silver Medal, Framed as Gold</h3>
-      <p>Displayed here: the exact expression of an athlete in the 0.04 seconds after realizing they placed second. Curators have not yet identified a single one who looks purely happy.</p>
-      <div class="margin">Condition: still stings, faintly</div>
+  <div id="quizArea">
+    <div class="tally">
+      <span id="tallyText">Question 1 of 8</span>
+      <div class="tally-bar"><div class="tally-bar-fill" id="tallyFill"></div></div>
     </div>
 
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 02</span>
-      <h3>The Reply That Was Typed and Deleted</h3>
-      <p>A full paragraph, composed with feeling, backspaced one letter at a time at 11:47pm. What it said is lost. That it was almost sent is not.</p>
-      <div class="margin">Provenance: anonymous donor</div>
+    <div class="card">
+      <span class="qnum" id="qnum">Q01</span>
+      <div class="qtext" id="qtext"></div>
+      <ul class="options" id="optionsList"></ul>
     </div>
 
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 03</span>
-      <h3>The Job Offer, One Candidate Away</h3>
-      <p>A folder of interview notes for the person who came second. Somewhere, in a parallel filing cabinet, their whole different decade begins.</p>
-      <div class="margin">On loan from Human Resources</div>
+    <div class="nav-row">
+      <span class="hint">Mark one option to continue</span>
+      <button class="btn" id="nextBtn" disabled>Next &rarr;</button>
     </div>
-
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 04</span>
-      <h3>The Bus That Was Missed by Nine Seconds</h3>
-      <p>Preserved under glass: the precise nine seconds. Ask any visitor and they will tell you their own version, usually with more detail than the actual bus deserved.</p>
-      <div class="margin">Weight: negligible. Effect: lifelong</div>
-    </div>
-
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 05</span>
-      <h3>The Question Raised in the Meeting, Then Not</h3>
-      <p>A hand, halfway up. The room moved on. This exhibit is sponsored by every good idea that waited for a better moment that never arrived.</p>
-      <div class="margin">Est. frequency: daily, worldwide</div>
-    </div>
-
-    <div class="exhibit">
-      <span class="pin"></span>
-      <span class="num">EXHIBIT 06</span>
-      <h3>The Recipe Nobody Wrote Down</h3>
-      <p>A grandmother's dish, almost captured on paper twice. What survives instead: a smell that returns without warning, and a taste no one can quite reconstruct.</p>
-      <div class="margin">Restoration: not possible</div>
-    </div>
-
   </div>
 
-  <div class="plaque">
-    <h4>Leave your own almost</h4>
-    <p>The curators accept donations. Nothing is stored, nothing is sent anywhere &mdash; it simply gets to exist here, once, before the page forgets it.</p>
-    <form id="almostForm">
-      <input type="text" id="almostInput" placeholder="I almost&hellip;" maxlength="120" required />
-      <button type="submit">Hang it up</button>
-    </form>
-    <div class="thanks" id="thanksMsg">Hung, crookedly, just for a moment. &mdash; Thank you.</div>
-  </div>
-</main>
+  <div class="results" id="resultsArea">
+    <div class="score-block">
+      <span class="stamp">Schedule complete</span>
+      <div class="score-num" id="scoreNum">0/8</div>
+      <div class="score-sub" id="scoreSub"></div>
+    </div>
 
-<footer>
-  No refunds &middot; No regrets, mostly &middot; Mind the velvet rope
-</footer>
+    <div id="reviewList"></div>
+
+    <div class="restart-row">
+      <button class="btn ghost" id="restartBtn">Retake the schedule</button>
+    </div>
+  </div>
+
+  <footer>Answer key verified by the office of no consequence</footer>
+</div>
 
 <script>
-  const form = document.getElementById('almostForm');
-  const input = document.getElementById('almostInput');
-  const thanks = document.getElementById('thanksMsg');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!input.value.trim()) return;
-    thanks.style.display = 'block';
-    input.value = '';
-    setTimeout(()=>{ thanks.style.display = 'none'; }, 3200);
-  });
-</script>
+const QUESTIONS = [
+  {
+    q: "Amartya Sen's \"entitlement approach\" explains famine mainly as a failure of:",
+    options: [
+      "Overall food availability in the country",
+      "A person's legal ability to command food — through production, trade, labour or inheritance",
+      "Government grain stockpiling policy",
+      "Rainfall and monsoon patterns"
+    ],
+    correct: 1
+  },
+  {
+    q: "The Gini coefficient is a standard measure of:",
+    options: [
+      "Literacy rate across regions",
+      "GDP growth rate",
+      "Income or wealth inequality within a population",
+      "Absolute poverty headcount"
+    ],
+    correct: 2
+  },
+  {
+    q: "RNFE, a key term in livelihood diversification literature, stands for:",
+    options: [
+      "Rural Non-Farm Employment",
+      "Regional Network for Environment",
+      "Rural National Farmers' Exchange",
+      "Resource Needs and Fulfilment Estimate"
+    ],
+    correct: 0
+  },
+  {
+    q: "The Sachar Committee report (2006) primarily examined:",
+    options: [
+      "Agricultural subsidy reform",
+      "The social, economic and educational status of Muslims in India",
+      "Women's reservation in panchayats",
+      "Forest rights of tribal communities"
+    ],
+    correct: 1
+  },
+  {
+    q: "In Rothman's classic typology of community organisation practice, the three models are locality development, social planning, and:",
+    options: [
+      "Social action",
+      "Social marketing",
+      "Social auditing",
+      "Social entrepreneurship"
+    ],
+    correct: 0
+  },
+  {
+    q: "Naila Kabeer's widely cited empowerment framework analyses change through resources, agency, and:",
+    options: [
+      "Institutions",
+      "Achievements",
+      "Assets",
+      "Outcomes-based financing"
+    ],
+    correct: 1
+  },
+  {
+    q: "The Sustainable Livelihoods Framework (SLF) identifies five capital assets: natural, physical, financial, human, and:",
+    options: [
+      "Political capital",
+      "Cultural capital",
+      "Social capital",
+      "Digital capital"
+    ],
+    correct: 2
+  },
+  {
+    q: "\"Chronic poverty\", as distinguished from transient poverty, refers to poverty that is:",
+    options: [
+      "Strictly seasonal",
+      "Persistent over a long period, often across generations",
+      "Caused only by natural disasters",
+      "Limited to urban informal settlements"
+    ],
+    correct: 1
+  }
+];
 
+let current = 0;
+let selected = new Array(QUESTIONS.length).fill(null);
+
+const qnumEl = document.getElementById('qnum');
+const qtextEl = document.getElementById('qtext');
+const optionsListEl = document.getElementById('optionsList');
+const nextBtn = document.getElementById('nextBtn');
+const tallyText = document.getElementById('tallyText');
+const tallyFill = document.getElementById('tallyFill');
+const quizArea = document.getElementById('quizArea');
+const resultsArea = document.getElementById('resultsArea');
+
+document.getElementById('dateStamp').textContent = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  qnumEl.textContent = 'Q' + String(current+1).padStart(2,'0');
+  qtextEl.textContent = item.q;
+  optionsListEl.innerHTML = '';
+
+  item.options.forEach((opt, idx) => {
+    const li = document.createElement('li');
+    li.className = 'option' + (selected[current] === idx ? ' selected' : '');
+    li.innerHTML = '<span class="box"></span><span>' + opt + '</span>';
+    li.addEventListener('click', () => {
+      selected[current] = idx;
+      renderQuestion();
+    });
+    optionsListEl.appendChild(li);
+  });
+
+  nextBtn.disabled = selected[current] === null;
+  nextBtn.textContent = (current === QUESTIONS.length - 1) ? 'See my score →' : 'Next →';
+
+  tallyText.textContent = 'Question ' + (current+1) + ' of ' + QUESTIONS.length;
+  tallyFill.style.width = (((current) / QUESTIONS.length) * 100) + '%';
+}
+
+nextBtn.addEventListener('click', () => {
+  if(selected[current] === null) return;
+  if(current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+function showResults(){
+  quizArea.style.display = 'none';
+  resultsArea.style.display = 'block';
+
+  let score = 0;
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+
+  QUESTIONS.forEach((item, idx) => {
+    const isCorrect = selected[idx] === item.correct;
+    if(isCorrect) score++;
+
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = `
+      <div class="review-q"><span class="qn">Q${String(idx+1).padStart(2,'0')}</span>${item.q}</div>
+      <div class="review-line ${isCorrect ? 'correct' : 'wrong'}">
+        <span class="label">Your answer</span><span class="val">${item.options[selected[idx]]}</span>
+      </div>
+      ${!isCorrect ? `<div class="review-line correct"><span class="label">Correct answer</span><span class="val">${item.options[item.correct]}</span></div>` : ''}
+    `;
+    reviewList.appendChild(div);
+  });
+
+  document.getElementById('scoreNum').textContent = score + '/' + QUESTIONS.length;
+  const pct = Math.round((score/QUESTIONS.length)*100);
+  let remark;
+  if(pct === 100) remark = "Full marks. Field-ready.";
+  else if(pct >= 75) remark = "Solid — a re-read of the marked ones and you're set.";
+  else if(pct >= 50) remark = "Halfway there. Worth another pass through the readings.";
+  else remark = "A rough draft of a score. Time for a revisit.";
+  document.getElementById('scoreSub').textContent = pct + '% — ' + remark;
+}
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  current = 0;
+  selected = new Array(QUESTIONS.length).fill(null);
+  resultsArea.style.display = 'none';
+  quizArea.style.display = 'block';
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
 </body>
 </html>
